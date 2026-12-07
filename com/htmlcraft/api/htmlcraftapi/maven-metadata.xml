@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+  <groupId>com.htmlcraft.api</groupId>
+  <artifactId>htmlcraftapi</artifactId>
+  <versioning>
+    <latest>2.0.0+26.2fabric</latest>
+    <release>2.0.0+26.2fabric</release>
+    <versions>
+      <version>2.0.0+1.20.1forge</version>
+      <version>2.0.0+1.20.1fabric</version>
+      <version>2.0.0+26.1.2fabric</version>
+      <version>2.0.0+26.2fabric</version>
+    </versions>
+    <lastUpdated>20261207134902</lastUpdated>
+  </versioning>
+</metadata>
