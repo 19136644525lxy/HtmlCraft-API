@@ -79,10 +79,10 @@
 
 ### 作为模组前置依赖
 
-- Forge 1.20.1：将 `HtmlCraft API-2.0.0-1.20.1forge.jar` 放入 `mods` 文件夹
-- Fabric 1.20.1：将 `HtmlCraft API-2.0.0-1.20.1fabric.jar` 放入 `mods` 文件夹
-- Fabric 26.1.2：将 `HtmlCraft API-2.0.0-26.1.2fabric.jar` 放入 `mods` 文件夹
-- Fabric 26.2：将 `HtmlCraft API-2.0.0-26.2fabric.jar` 放入 `mods` 文件夹
+- Forge 1.20.1：将 `HtmlCraft API-2.0.0+1.20.1forge.jar` 放入 `mods` 文件夹
+- Fabric 1.20.1：将 `HtmlCraft API-2.0.0+1.20.1fabric.jar` 放入 `mods` 文件夹
+- Fabric 26.1.2：将 `HtmlCraft API-2.0.0+26.1.2fabric.jar` 放入 `mods` 文件夹
+- Fabric 26.2：将 `HtmlCraft API-2.0.0+26.2fabric.jar` 放入 `mods` 文件夹
 
 ### 作为开发依赖
 
@@ -90,7 +90,7 @@
 
 ```gradle
 dependencies {
-    implementation files('libs/HtmlCraft API-2.0.0-1.20.1forge.jar')
+    implementation files('libs/HtmlCraft API-2.0.0+1.20.1forge.jar')
 }
 ```
 
@@ -98,9 +98,11 @@ dependencies {
 
 ```gradle
 dependencies {
-    modImplementation 'com.htmlcraft.api:htmlcraftapi:2.0.0-1.20.1fabric'
+    modImplementation 'com.htmlcraft.api:htmlcraftapi:2.0.0+1.20.1fabric'
 }
 ```
+
+> **版本号语义**：`2.0.0+1.20.1fabric` 采用 semver 的 build metadata（`+` 之后是构建信息），比较值等于 `2.0.0`，下游依赖可直接写 `>=2.0.0` 或 `[2.0.0,)`；若写成 `2.0.0-1.20.1fabric` 会被解析为预发布版（低于 `2.0.0`），导致 Fabric Loader 的 `>=2.0.0` 判定失败。
 
 **Maven 发布**：上述坐标需要构件先进入仓库。工程内置 `maven-publish`，在各自模块目录执行（JDK 版本见上表）：
 
@@ -111,7 +113,7 @@ dependencies {
                   -PmavenRepoUser=user -PmavenRepoPassword=pass
 ```
 
-消费端仓库：`repositories { mavenLocal() }`（或对应私有仓库地址）。Forge 版发布的是 reobf 产物，坐标同为 `com.htmlcraft.api:htmlcraftapi:2.0.0-1.20.1forge`。
+消费端仓库：`repositories { mavenLocal() }`（或对应私有仓库地址）。Forge 版发布的是 reobf 产物，坐标同为 `com.htmlcraft.api:htmlcraftapi:2.0.0+1.20.1forge`。
 
 **GitHub Packages**：四个模块也可直接发布到 GitHub Packages（仓库 `19136644525lxy/HtmlCraft-API`）。凭据用本项目专属键 `hcp.gpr.user` / `hcp.gpr.key`，写在全局 `gradle.properties`（`GRADLE_USER_HOME\gradle.properties`，Windows 默认 `%USERPROFILE%\.gradle\gradle.properties`）里；专属键不会覆盖本机其他模组使用的 `gpr.*`：
 

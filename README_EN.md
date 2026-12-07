@@ -76,10 +76,10 @@ This API ships in four versions. Pick the jar matching your loader and Minecraft
 
 ### As a Mod Dependency
 
-- Forge 1.20.1: place `HtmlCraft API-2.0.0-1.20.1forge.jar` into the `mods` folder
-- Fabric 1.20.1: place `HtmlCraft API-2.0.0-1.20.1fabric.jar` into the `mods` folder
-- Fabric 26.1.2: place `HtmlCraft API-2.0.0-26.1.2fabric.jar` into the `mods` folder
-- Fabric 26.2: place `HtmlCraft API-2.0.0-26.2fabric.jar` into the `mods` folder
+- Forge 1.20.1: place `HtmlCraft API-2.0.0+1.20.1forge.jar` into the `mods` folder
+- Fabric 1.20.1: place `HtmlCraft API-2.0.0+1.20.1fabric.jar` into the `mods` folder
+- Fabric 26.1.2: place `HtmlCraft API-2.0.0+26.1.2fabric.jar` into the `mods` folder
+- Fabric 26.2: place `HtmlCraft API-2.0.0+26.2fabric.jar` into the `mods` folder
 
 ### As a Development Dependency
 
@@ -87,7 +87,7 @@ This API ships in four versions. Pick the jar matching your loader and Minecraft
 
 ```gradle
 dependencies {
-    implementation files('libs/HtmlCraft API-2.0.0-1.20.1forge.jar')
+    implementation files('libs/HtmlCraft API-2.0.0+1.20.1forge.jar')
 }
 ```
 
@@ -95,9 +95,11 @@ dependencies {
 
 ```gradle
 dependencies {
-    modImplementation 'com.htmlcraft.api:htmlcraftapi:2.0.0-1.20.1fabric'
+    modImplementation 'com.htmlcraft.api:htmlcraftapi:2.0.0+1.20.1fabric'
 }
 ```
+
+> **Version semantics**: `2.0.0+1.20.1fabric` uses semver build metadata, so it compares equal to `2.0.0`; downstream mods can safely require `>=2.0.0` or `[2.0.0,)`. Writing `2.0.0-1.20.1fabric` instead makes it a prerelease (lower than `2.0.0`) and triggers a Fabric Loader dependency failure.
 
 **Maven publishing**: the coordinates above require the artifacts to be in a repository first. The project ships `maven-publish`; run inside each module directory (JDK per the table above):
 
@@ -108,7 +110,7 @@ dependencies {
                   -PmavenRepoUser=user -PmavenRepoPassword=pass
 ```
 
-Consumer side repository: `repositories { mavenLocal() }` (or your private repository URL). The Forge artifact is the reobfuscated jar, at the same coordinate `com.htmlcraft.api:htmlcraftapi:2.0.0-1.20.1forge`.
+Consumer side repository: `repositories { mavenLocal() }` (or your private repository URL). The Forge artifact is the reobfuscated jar, at the same coordinate `com.htmlcraft.api:htmlcraftapi:2.0.0+1.20.1forge`.
 
 **GitHub Packages**: all four modules can also publish to GitHub Packages (repository `19136644525lxy/HtmlCraft-API`). Credentials use the dedicated keys `hcp.gpr.user` / `hcp.gpr.key`, stored in the global `gradle.properties` (`GRADLE_USER_HOME\gradle.properties`, on Windows `%USERPROFILE%\.gradle\gradle.properties`); these keys do not clash with the `gpr.*` used by other mods on the same machine:
 
