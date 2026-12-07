@@ -13,10 +13,19 @@
 | Feature | Description |
 |---------|-------------|
 | HTML Parsing | Common HTML tags, attributes, nested structures, HTML entities (named/decimal/hex) |
-| CSS Styling | Class selectors, ID selectors, tag selectors, inline styles |
+| CSS Styling | Tag/class/ID/universal/attribute selectors, descendant/child/sibling combinators, structural pseudo-classes (:first-child, :nth-child, :not, ...) and inline styles, cascaded by CSS specificity (including `!important`) |
+| CSS Variables & Inheritance | `--var: value` + `var(--x, fallback)`; color / font-size / line-height / text-align inherit automatically |
+| Responsive Units | `px`, `em`, `rem`, `vw`, `vh`, `%`; percentages resolve against the parent content box |
+| Longhand Properties | `padding-top`, `margin-left`, `border-*-color/width`, `line-height`, `min/max-width/height`, `box-sizing` |
+| Interaction States | `:hover`, `:active`, `:focus` (styles recomputed live from element state) |
+| Images | `<img src>` and `background-image: url()`, object-fit fill/contain/cover/none, textures registered/released on demand |
+| Positioning & Transform | `position: fixed` (viewport-based), `transform: translate()/scale()` (rendering and hit-testing stay in sync) |
+| View Reuse | `HtmlView` renders HTML anywhere without a Screen (HUDs / container UIs) |
+| Transitions | `transition` for color and opacity (paint-only interpolation, no relayout) |
 | Layout Engine | Block layout, Flexbox, CSS Grid |
-| Visual Effects | Linear gradients, border radius, shadow simulation, opacity |
-| Interaction | Button click events, mouse wheel scrolling, hit testing |
+| Visual Effects | Linear gradients, border radius, per-side border colors, shadow simulation, opacity (applies to background/border/gradient/shadow) |
+| Interaction | Button click events, mouse wheel scrolling, hit testing, automatic text wrapping |
+| Inline Flow | Text, inline and block elements laid out in DOM order; blocks break to their own line; `vertical-align` supported |
 | Template Engine | `{{variable}}` replacement, data binding context |
 | Thread Safety | ConcurrentHashMap, CopyOnWriteArrayList |
 
@@ -67,10 +76,10 @@ This API ships in four versions. Pick the jar matching your loader and Minecraft
 
 ### As a Mod Dependency
 
-- Forge 1.20.1: place `htmlcraftapi-1.0.0-1.20.1forge.jar` into the `mods` folder
-- Fabric 1.20.1: place `htmlcraftapi-1.0.0-1.20.1fabric.jar` into the `mods` folder
-- Fabric 26.1.2: place `htmlcraftapi-1.0.0-26.1.2fabric.jar` into the `mods` folder
-- Fabric 26.2: place `htmlcraftapi-1.0.0-26.2fabric.jar` into the `mods` folder
+- Forge 1.20.1: place `htmlcraftapi-2.0.0-1.20.1forge.jar` into the `mods` folder
+- Fabric 1.20.1: place `htmlcraftapi-2.0.0-1.20.1fabric.jar` into the `mods` folder
+- Fabric 26.1.2: place `htmlcraftapi-2.0.0-26.1.2fabric.jar` into the `mods` folder
+- Fabric 26.2: place `htmlcraftapi-2.0.0-26.2fabric.jar` into the `mods` folder
 
 ### As a Development Dependency
 
@@ -78,7 +87,7 @@ This API ships in four versions. Pick the jar matching your loader and Minecraft
 
 ```gradle
 dependencies {
-    implementation files('libs/htmlcraftapi-1.0.0-1.20.1forge.jar')
+    implementation files('libs/htmlcraftapi-2.0.0-1.20.1forge.jar')
 }
 ```
 
@@ -86,7 +95,7 @@ dependencies {
 
 ```gradle
 dependencies {
-    modImplementation 'com.htmlcraft.api:htmlcraftapi:1.0.0-1.20.1fabric'
+    modImplementation 'com.htmlcraft.api:htmlcraftapi:2.0.0-1.20.1fabric'
 }
 ```
 
@@ -196,6 +205,7 @@ Chained builder for configuring HTML, CSS, data, and events.
 | `css(String css)` | Set CSS stylesheet |
 | `data(DataContext context)` | Set template data context |
 | `onClick(Consumer<ClickEvent> handler)` | Set click event callback |
+| `preferredSize(int w, int h)` | Set content size once (same as calling `setPreferredSize` after construction) |
 | `build()` | Build the HtmlScreen instance |
 
 ### HtmlScreen
@@ -274,7 +284,7 @@ DOM element node.
 
 | Property | Values |
 |----------|--------|
-| `background` | `#RRGGBB` / `#AARRGGBB` / `#RRGGBBAA` |
+| `background` | `#RRGGBB` / `#RRGGBBAA` |
 | `background` (gradient) | `linear-gradient(to bottom, #color1, #color2)` |
 | `color` | Text color |
 | `border-color` | Border color |

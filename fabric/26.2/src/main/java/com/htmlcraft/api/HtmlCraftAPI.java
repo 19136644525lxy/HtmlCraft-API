@@ -16,6 +16,11 @@ public class HtmlCraftAPI implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        try {
+            com.htmlcraft.api.render.HtmlImages.install();
+        } catch (Throwable t) {
+            LOGGER.warn("HtmlCraft API image support unavailable", t);
+        }
         LOGGER.info("HtmlCraft API 初始化 (Fabric 26.2)");
     }
 

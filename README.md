@@ -13,10 +13,22 @@
 | 特性 | 说明 |
 |------|------|
 | HTML 解析 | 支持常见 HTML 标签、属性、嵌套结构、HTML 实体（命名/十进制/十六进制） |
-| CSS 样式 | 支持类选择器、ID 选择器、标签选择器、内联样式 |
+| CSS 样式 | 支持标签/类/ID/通配/属性选择器、后代/子代/兄弟组合符、结构伪类（:first-child、:nth-child、:not 等）与内联 style，按 CSS 优先级层叠（含 `!important`） |
+| CSS 变量与继承 | 支持 `--var: value` + `var(--x, fallback)`；color / font-size / line-height / text-align 自动继承 |
+| 响应式单位 | `px`、`em`、`rem`、`vw`、`vh`、`%`，百分比按父内容区解析 |
+| 长写属性 | `padding-top`、`margin-left`、`border-*-color/width`、`line-height`、`min/max-width/height`、`box-sizing` |
+| 交互状态 | `:hover`、`:active`、`:focus`（按元素状态实时重新计算样式） |
+| 图像渲染 | `<img src>` 与 `background-image: url()`，object-fit 支持 fill/contain/cover/none，纹理按需注册/释放 |
+| 定位与变换 | `position: fixed`（viewport 基准）、`transform: translate()/scale()`（绘制与命中同步） |
+| 视图复用 | `HtmlView` 可脱离 Screen 渲染到任意位置（HUD / 容器界面） |
+| 过渡动效 | `transition` 颜色与透明度（paint-only 插值，不触发布局） |
 | 布局引擎 | Block 布局、Flexbox 弹性布局、CSS Grid 网格布局 |
-| 视觉效果 | 线性渐变、圆角边框、阴影模拟、透明度 |
-| 交互系统 | 按钮点击事件、鼠标滚轮滚动容器、命中测试 |
+| 视觉效果 | 线性渐变、圆角边框、分边颜色、阴影模拟、透明度（作用于背景/边框/渐变/阴影） |
+| 交互系统 | 按钮点击事件、鼠标滚轮滚动容器、命中测试、文本自动换行 |
+| 行内混排 | 文本、inline 元素与块级元素按 DOM 顺序混排，块级元素自动换行，支持 `vertical-align` |
+| 事件系统 | `click`/`pointerdown`/`pointerup`/`keydown`/`keyup`/`input`/`change`/`submit`，支持冒泡与 `preventDefault()` |
+| 表单控件 | `input`（text/checkbox/radio）、`textarea`、`select`、`form` + `submit`，焦点与光标闪烁 |
+| 模板 DSL | `{{#if}}`/`{{#each}}`/`{{else}}`、点号路径与比较运算，输出自动 HTML 转义 |
 | 模板引擎 | `{{variable}}` 变量替换、数据绑定上下文 |
 | 线程安全 | ConcurrentHashMap、CopyOnWriteArrayList |
 
@@ -67,10 +79,10 @@
 
 ### 作为模组前置依赖
 
-- Forge 1.20.1：将 `htmlcraftapi-1.0.0-1.20.1forge.jar` 放入 `mods` 文件夹
-- Fabric 1.20.1：将 `htmlcraftapi-1.0.0-1.20.1fabric.jar` 放入 `mods` 文件夹
-- Fabric 26.1.2：将 `htmlcraftapi-1.0.0-26.1.2fabric.jar` 放入 `mods` 文件夹
-- Fabric 26.2：将 `htmlcraftapi-1.0.0-26.2fabric.jar` 放入 `mods` 文件夹
+- Forge 1.20.1：将 `htmlcraftapi-2.0.0-1.20.1forge.jar` 放入 `mods` 文件夹
+- Fabric 1.20.1：将 `htmlcraftapi-2.0.0-1.20.1fabric.jar` 放入 `mods` 文件夹
+- Fabric 26.1.2：将 `htmlcraftapi-2.0.0-26.1.2fabric.jar` 放入 `mods` 文件夹
+- Fabric 26.2：将 `htmlcraftapi-2.0.0-26.2fabric.jar` 放入 `mods` 文件夹
 
 ### 作为开发依赖
 
@@ -78,7 +90,7 @@
 
 ```gradle
 dependencies {
-    implementation files('libs/htmlcraftapi-1.0.0-1.20.1forge.jar')
+    implementation files('libs/htmlcraftapi-2.0.0-1.20.1forge.jar')
 }
 ```
 
@@ -86,7 +98,7 @@ dependencies {
 
 ```gradle
 dependencies {
-    modImplementation 'com.htmlcraft.api:htmlcraftapi:1.0.0-1.20.1fabric'
+    modImplementation 'com.htmlcraft.api:htmlcraftapi:2.0.0-1.20.1fabric'
 }
 ```
 
@@ -196,6 +208,7 @@ public class MyScreen extends HtmlScreen {
 | `css(String css)` | 设置 CSS 样式表 |
 | `data(DataContext context)` | 设置模板数据上下文 |
 | `onClick(Consumer<ClickEvent> handler)` | 设置点击事件回调 |
+| `preferredSize(int w, int h)` | 一次性设置内容区尺寸（等价于构造后调用 `setPreferredSize`） |
 | `build()` | 构建 HtmlScreen 实例 |
 
 ### HtmlScreen
@@ -274,7 +287,7 @@ DOM 元素节点。
 
 | 属性 | 可选值 |
 |------|--------|
-| `background` | `#RRGGBB` / `#AARRGGBB` / `#RRGGBBAA` |
+| `background` | `#RRGGBB` / `#RRGGBBAA` |
 | `background` (渐变) | `linear-gradient(to bottom, #color1, #color2)` |
 | `color` | 文字颜色 |
 | `border-color` | 边框颜色 |

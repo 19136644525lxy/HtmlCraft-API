@@ -1,7 +1,7 @@
 package com.htmlcraft.api;
 
 import net.fabricmc.api.ModInitializer;
-import net.minecraft.util.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -17,11 +17,16 @@ public class HtmlCraftAPI implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        try {
+            com.htmlcraft.api.render.HtmlImages.install();
+        } catch (Throwable t) {
+            LOGGER.warn("HtmlCraft API image support unavailable", t);
+        }
         LOGGER.info("HtmlCraft API 初始化 (Fabric)");
     }
 
-    /** 构建 Identifier 便捷方法（Yarn 用 Identifier 替代 Forge 的 ResourceLocation） */
-    public static Identifier id(String path) {
-        return new Identifier(MOD_ID, path);
+    /** 构建 ResourceLocation 便捷方法（与 Forge 侧映射一致） */
+    public static ResourceLocation id(String path) {
+        return new ResourceLocation(MOD_ID, path);
     }
 }

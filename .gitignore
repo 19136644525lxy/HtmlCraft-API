@@ -27,6 +27,10 @@ run-data
 # === 临时目录（官方源码参考，体积大不应上传） ===
 temp/
 sources/
+backup/
+docs/
+tests/
+build-logs/
 
 # === 本地依赖 jar（构建时需自行放置） ===
 fabric/libs/*
