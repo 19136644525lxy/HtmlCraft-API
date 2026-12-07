@@ -113,14 +113,18 @@ dependencies {
 
 消费端仓库：`repositories { mavenLocal() }`（或对应私有仓库地址）。Forge 版发布的是 reobf 产物，坐标同为 `com.htmlcraft.api:htmlcraftapi:2.0.0-1.20.1forge`。
 
-**GitHub Packages**：四个模块也可直接发布到 GitHub Packages（仓库 `19136644525lxy/HtmlCraft-API`）：
+**GitHub Packages**：四个模块也可直接发布到 GitHub Packages（仓库 `19136644525lxy/HtmlCraft-API`）。凭据用本项目专属键 `hcp.gpr.user` / `hcp.gpr.key`，写在全局 `gradle.properties`（`GRADLE_USER_HOME\gradle.properties`，Windows 默认 `%USERPROFILE%\.gradle\gradle.properties`）里；专属键不会覆盖本机其他模组使用的 `gpr.*`：
 
-```bash
-./gradlew publishAllPublicationsToGitHubPackagesRepository \
-    -Pgpr.user=<GitHub 用户名> -Pgpr.key=<带 write:packages 权限的 PAT>
+```properties
+hcp.gpr.user=<GitHub 用户名>
+hcp.gpr.key=<带 write:packages 权限的 PAT>
 ```
 
-凭据也可用环境变量 `GITHUB_ACTOR` / `GITHUB_TOKEN`（CI 可直接复用 Actions 自带的 token）。消费端：
+```bash
+./gradlew publishAllPublicationsToGitHubPackagesRepository
+```
+
+也可临时覆盖：`-Phcp.gpr.user=... -Phcp.gpr.key=...`，或改用环境变量 `GITHUB_ACTOR` / `GITHUB_TOKEN`（CI 可直接复用 Actions 自带的 token）。消费端：
 
 ```gradle
 repositories {

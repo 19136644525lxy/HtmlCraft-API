@@ -110,14 +110,18 @@ dependencies {
 
 Consumer side repository: `repositories { mavenLocal() }` (or your private repository URL). The Forge artifact is the reobfuscated jar, at the same coordinate `com.htmlcraft.api:htmlcraftapi:2.0.0-1.20.1forge`.
 
-**GitHub Packages**: all four modules can also publish to GitHub Packages (repository `19136644525lxy/HtmlCraft-API`):
+**GitHub Packages**: all four modules can also publish to GitHub Packages (repository `19136644525lxy/HtmlCraft-API`). Credentials use the dedicated keys `hcp.gpr.user` / `hcp.gpr.key`, stored in the global `gradle.properties` (`GRADLE_USER_HOME\gradle.properties`, on Windows `%USERPROFILE%\.gradle\gradle.properties`); these keys do not clash with the `gpr.*` used by other mods on the same machine:
 
-```bash
-./gradlew publishAllPublicationsToGitHubPackagesRepository \
-    -Pgpr.user=<GitHub username> -Pgpr.key=<PAT with write:packages>
+```properties
+hcp.gpr.user=<GitHub username>
+hcp.gpr.key=<PAT with write:packages>
 ```
 
-Credentials can also come from the `GITHUB_ACTOR` / `GITHUB_TOKEN` environment variables (CI can reuse the Actions token directly). Consumer side:
+```bash
+./gradlew publishAllPublicationsToGitHubPackagesRepository
+```
+
+You can also override for a single run with `-Phcp.gpr.user=... -Phcp.gpr.key=...`, or use the `GITHUB_ACTOR` / `GITHUB_TOKEN` environment variables (CI can reuse the Actions token directly). Consumer side:
 
 ```gradle
 repositories {
