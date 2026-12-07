@@ -99,6 +99,17 @@ dependencies {
 }
 ```
 
+**Maven publishing**: the coordinates above require the artifacts to be in a repository first. The project ships `maven-publish`; run inside each module directory (JDK per the table above):
+
+```bash
+./gradlew publishToMavenLocal    # publish to local ~/.m2
+# publish to a private repository:
+./gradlew publish -PmavenRepoUrl=https://your-nexus/repository/releases/ \
+                  -PmavenRepoUser=user -PmavenRepoPassword=pass
+```
+
+Consumer side repository: `repositories { mavenLocal() }` (or your private repository URL). The Forge artifact is the reobfuscated jar, at the same coordinate `com.htmlcraft.api:htmlcraftapi:2.0.0-1.20.1forge`.
+
 For Fabric, `includeBuild` is recommended to bring in the source project for debugging:
 
 ```gradle

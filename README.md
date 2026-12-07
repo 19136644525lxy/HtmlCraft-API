@@ -102,6 +102,17 @@ dependencies {
 }
 ```
 
+**Maven 发布**：上述坐标需要构件先进入仓库。工程内置 `maven-publish`，在各自模块目录执行（JDK 版本见上表）：
+
+```bash
+./gradlew publishToMavenLocal    # 发布到本机 ~/.m2
+# 发布到私有仓库：
+./gradlew publish -PmavenRepoUrl=https://your-nexus/repository/releases/ \
+                  -PmavenRepoUser=user -PmavenRepoPassword=pass
+```
+
+消费端仓库：`repositories { mavenLocal() }`（或对应私有仓库地址）。Forge 版发布的是 reobf 产物，坐标同为 `com.htmlcraft.api:htmlcraftapi:2.0.0-1.20.1forge`。
+
 Fabric 版推荐通过 `includeBuild` 引入源码工程以便调试：
 
 ```gradle

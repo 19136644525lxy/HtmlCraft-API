@@ -50,3 +50,7 @@ $RECYCLE.BIN/
 
 # === 缂栬瘧浜х墿 ===
 *.class
+
+# === 本地 Maven 发布产物 ===
+mcmodsrepo/
+maven-repo/

@@ -96,16 +96,43 @@ tasks.named('jar', Jar).configure {
 publishing {
     publications {
         register('mavenJava', MavenPublication) {
-            artifact jar
+            groupId = mod_group_id
+            artifactId = mod_id
+            version = mod_version
+            // ForgeGradle 6 的 reobfJar 是"就地改名"（RenameJarInPlace）：
+            // 发布 jar 任务产物即为重混淆后的可用 jar，发布前需先跑 reobfJar
+            artifact(tasks.named('jar'))
+            artifact(tasks.named('sourcesJar'))
         }
     }
     repositories {
+        mavenLocal()
         maven {
-            url "file://${project.projectDir}/mcmodsrepo"
+            name = 'mcmodsrepo'
+            url = layout.projectDirectory.dir('build/mcmodsrepo')
+        }
+        // 可选远端仓库：-PmavenRepoUrl=https://... [-PmavenRepoUser=... -PmavenRepoPassword=...]
+        def repoUrl = providers.gradleProperty('mavenRepoUrl')
+        if (repoUrl.isPresent()) {
+            maven {
+                name = 'remote'
+                url = repoUrl.get()
+                credentials {
+                    username = providers.gradleProperty('mavenRepoUser').getOrNull()
+                    password = providers.gradleProperty('mavenRepoPassword').getOrNull()
+                }
+            }
         }
     }
 }
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+}
+
+// ForgeGradle 在脚本求值完成后才注册 reobfJar，发布前强制先重混淆
+afterEvaluate {
+    tasks.withType(org.gradle.api.publish.maven.tasks.AbstractPublishToMaven).configureEach {
+        dependsOn(tasks.named('reobfJar'))
+    }
 }

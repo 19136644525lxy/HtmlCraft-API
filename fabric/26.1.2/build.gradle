@@ -65,6 +65,22 @@ publishing {
 	publications {
 		create("mavenJava", MavenPublication) {
 			from components.java
+			artifactId = "htmlcraftapi"
+		}
+	}
+	repositories {
+		mavenLocal()
+		// 可选远端仓库：-PmavenRepoUrl=https://... [-PmavenRepoUser=... -PmavenRepoPassword=...]
+		def repoUrl = providers.gradleProperty("mavenRepoUrl")
+		if (repoUrl.isPresent()) {
+			maven {
+				name = "remote"
+				url = repoUrl.get()
+				credentials {
+					username = providers.gradleProperty("mavenRepoUser").getOrNull()
+					password = providers.gradleProperty("mavenRepoPassword").getOrNull()
+				}
+			}
 		}
 	}
 }
