@@ -142,7 +142,7 @@ repositories {
 
 注意：发布用的 PAT 需勾选 `write:packages`；首次发布后构件会出现在仓库的 Packages 页面。
 
-**公开静态仓库（免 token）**：仓库内置 `.github/workflows/publish-public-maven.yml`，推送 `v*` 标签或手动触发 Actions 后，会构建四个平台并把构件发布到 `gh-pages` 分支的静态 Maven 仓库（需要先在 `Settings → Pages` 把来源设为 `gh-pages` 分支根目录，否则可先用 raw 地址）。消费端：
+**公开静态仓库（免 token）**：仓库内置 `.github/workflows/publish-public-maven.yml`，推送 `v*` 标签或手动触发 Actions 后，会构建四个平台并把构件发布到 `gh-pages` 分支的静态 Maven 仓库。GitHub Pages 已指向该分支根目录，直接可用；若 `github.io` 访问受限，改用下面的 raw 地址（同一分支，内容一致）。消费端：
 
 ```gradle
 repositories {

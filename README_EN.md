@@ -139,7 +139,7 @@ repositories {
 
 Note: the publishing PAT needs `write:packages`; after the first publish the artifacts show up on the repository's Packages page.
 
-**Public static repository (no token)**: the repo ships `.github/workflows/publish-public-maven.yml`; pushing a `v*` tag (or running the workflow manually) builds all four platforms and publishes the artifacts to a static Maven repository on the `gh-pages` branch (set `Settings → Pages` source to the `gh-pages` branch root first, or use the raw URL in the meantime). Consumer side:
+**Public static repository (no token)**: the repo ships `.github/workflows/publish-public-maven.yml`; pushing a `v*` tag (or running the workflow manually) builds all four platforms and publishes the artifacts to a static Maven repository on the `gh-pages` branch. GitHub Pages points at that branch root, so it works out of the box; if `github.io` is unreachable, use the raw URL below (same branch, same content). Consumer side:
 
 ```gradle
 repositories {
