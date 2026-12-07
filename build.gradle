@@ -9,7 +9,7 @@ version = mod_version
 group = mod_group_id
 
 base {
-    archivesName = mod_id
+    archivesName = 'HtmlCraft API'
 }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
@@ -84,7 +84,7 @@ tasks.named('jar', Jar).configure {
                 'Specification-Title'     : mod_id,
                 'Specification-Vendor'    : mod_authors,
                 'Specification-Version'   : '1',
-                'Implementation-Title'    : project.name,
+                'Implementation-Title'    : 'HtmlCraft API',
                 'Implementation-Version'  : project.jar.archiveVersion,
                 'Implementation-Vendor'   : mod_authors,
                 'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
@@ -107,6 +107,22 @@ publishing {
     }
     repositories {
         mavenLocal()
+        // GitHub Packages：凭据来自 ~/.gradle/gradle.properties 的 gpr.user/gpr.key，
+        // 或环境变量 GITHUB_ACTOR/GITHUB_TOKEN（CI 的 GITHUB_TOKEN 即可）
+        def gprUser = providers.gradleProperty('gpr.user')
+                .orElse(providers.environmentVariable('GITHUB_ACTOR'))
+        def gprKey = providers.gradleProperty('gpr.key')
+                .orElse(providers.environmentVariable('GITHUB_TOKEN'))
+        if (gprUser.isPresent() && gprKey.isPresent()) {
+            maven {
+                name = 'GitHubPackages'
+                url = 'https://maven.pkg.github.com/19136644525lxy/HtmlCraft-API'
+                credentials {
+                    username = gprUser.get()
+                    password = gprKey.get()
+                }
+            }
+        }
         maven {
             name = 'mcmodsrepo'
             url = layout.projectDirectory.dir('build/mcmodsrepo')

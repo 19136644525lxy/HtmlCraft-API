@@ -76,10 +76,10 @@ This API ships in four versions. Pick the jar matching your loader and Minecraft
 
 ### As a Mod Dependency
 
-- Forge 1.20.1: place `htmlcraftapi-2.0.0-1.20.1forge.jar` into the `mods` folder
-- Fabric 1.20.1: place `htmlcraftapi-2.0.0-1.20.1fabric.jar` into the `mods` folder
-- Fabric 26.1.2: place `htmlcraftapi-2.0.0-26.1.2fabric.jar` into the `mods` folder
-- Fabric 26.2: place `htmlcraftapi-2.0.0-26.2fabric.jar` into the `mods` folder
+- Forge 1.20.1: place `HtmlCraft API-2.0.0-1.20.1forge.jar` into the `mods` folder
+- Fabric 1.20.1: place `HtmlCraft API-2.0.0-1.20.1fabric.jar` into the `mods` folder
+- Fabric 26.1.2: place `HtmlCraft API-2.0.0-26.1.2fabric.jar` into the `mods` folder
+- Fabric 26.2: place `HtmlCraft API-2.0.0-26.2fabric.jar` into the `mods` folder
 
 ### As a Development Dependency
 
@@ -87,7 +87,7 @@ This API ships in four versions. Pick the jar matching your loader and Minecraft
 
 ```gradle
 dependencies {
-    implementation files('libs/htmlcraftapi-2.0.0-1.20.1forge.jar')
+    implementation files('libs/HtmlCraft API-2.0.0-1.20.1forge.jar')
 }
 ```
 
@@ -109,6 +109,29 @@ dependencies {
 ```
 
 Consumer side repository: `repositories { mavenLocal() }` (or your private repository URL). The Forge artifact is the reobfuscated jar, at the same coordinate `com.htmlcraft.api:htmlcraftapi:2.0.0-1.20.1forge`.
+
+**GitHub Packages**: all four modules can also publish to GitHub Packages (repository `19136644525lxy/HtmlCraft-API`):
+
+```bash
+./gradlew publishAllPublicationsToGitHubPackagesRepository \
+    -Pgpr.user=<GitHub username> -Pgpr.key=<PAT with write:packages>
+```
+
+Credentials can also come from the `GITHUB_ACTOR` / `GITHUB_TOKEN` environment variables (CI can reuse the Actions token directly). Consumer side:
+
+```gradle
+repositories {
+    maven {
+        url = uri('https://maven.pkg.github.com/19136644525lxy/HtmlCraft-API')
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+```
+
+Note: the publishing PAT needs `write:packages`; after the first publish the artifacts show up on the repository's Packages page.
 
 For Fabric, `includeBuild` is recommended to bring in the source project for debugging:
 

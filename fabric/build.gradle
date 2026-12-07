@@ -50,6 +50,10 @@ java {
 	targetCompatibility = JavaVersion.VERSION_17
 }
 
+base {
+	archivesName = 'HtmlCraft API'
+}
+
 jar {
 	def projectName = project.name
 	inputs.property "projectName", projectName
@@ -70,6 +74,22 @@ publishing {
 
 	repositories {
 		mavenLocal()
+		// GitHub Packages：凭据来自 ~/.gradle/gradle.properties 的 gpr.user/gpr.key，
+		// 或环境变量 GITHUB_ACTOR/GITHUB_TOKEN（CI 的 GITHUB_TOKEN 即可）
+		def gprUser = providers.gradleProperty('gpr.user')
+				.orElse(providers.environmentVariable('GITHUB_ACTOR'))
+		def gprKey = providers.gradleProperty('gpr.key')
+				.orElse(providers.environmentVariable('GITHUB_TOKEN'))
+		if (gprUser.isPresent() && gprKey.isPresent()) {
+			maven {
+				name = 'GitHubPackages'
+				url = 'https://maven.pkg.github.com/19136644525lxy/HtmlCraft-API'
+				credentials {
+					username = gprUser.get()
+					password = gprKey.get()
+				}
+			}
+		}
 		// 可选远端仓库：-PmavenRepoUrl=https://... [-PmavenRepoUser=... -PmavenRepoPassword=...]
 		def repoUrl = providers.gradleProperty("mavenRepoUrl")
 		if (repoUrl.isPresent()) {

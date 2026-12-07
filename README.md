@@ -79,10 +79,10 @@
 
 ### 作为模组前置依赖
 
-- Forge 1.20.1：将 `htmlcraftapi-2.0.0-1.20.1forge.jar` 放入 `mods` 文件夹
-- Fabric 1.20.1：将 `htmlcraftapi-2.0.0-1.20.1fabric.jar` 放入 `mods` 文件夹
-- Fabric 26.1.2：将 `htmlcraftapi-2.0.0-26.1.2fabric.jar` 放入 `mods` 文件夹
-- Fabric 26.2：将 `htmlcraftapi-2.0.0-26.2fabric.jar` 放入 `mods` 文件夹
+- Forge 1.20.1：将 `HtmlCraft API-2.0.0-1.20.1forge.jar` 放入 `mods` 文件夹
+- Fabric 1.20.1：将 `HtmlCraft API-2.0.0-1.20.1fabric.jar` 放入 `mods` 文件夹
+- Fabric 26.1.2：将 `HtmlCraft API-2.0.0-26.1.2fabric.jar` 放入 `mods` 文件夹
+- Fabric 26.2：将 `HtmlCraft API-2.0.0-26.2fabric.jar` 放入 `mods` 文件夹
 
 ### 作为开发依赖
 
@@ -90,7 +90,7 @@
 
 ```gradle
 dependencies {
-    implementation files('libs/htmlcraftapi-2.0.0-1.20.1forge.jar')
+    implementation files('libs/HtmlCraft API-2.0.0-1.20.1forge.jar')
 }
 ```
 
@@ -112,6 +112,29 @@ dependencies {
 ```
 
 消费端仓库：`repositories { mavenLocal() }`（或对应私有仓库地址）。Forge 版发布的是 reobf 产物，坐标同为 `com.htmlcraft.api:htmlcraftapi:2.0.0-1.20.1forge`。
+
+**GitHub Packages**：四个模块也可直接发布到 GitHub Packages（仓库 `19136644525lxy/HtmlCraft-API`）：
+
+```bash
+./gradlew publishAllPublicationsToGitHubPackagesRepository \
+    -Pgpr.user=<GitHub 用户名> -Pgpr.key=<带 write:packages 权限的 PAT>
+```
+
+凭据也可用环境变量 `GITHUB_ACTOR` / `GITHUB_TOKEN`（CI 可直接复用 Actions 自带的 token）。消费端：
+
+```gradle
+repositories {
+    maven {
+        url = uri('https://maven.pkg.github.com/19136644525lxy/HtmlCraft-API')
+        credentials {
+            username = System.getenv('GITHUB_ACTOR')
+            password = System.getenv('GITHUB_TOKEN')
+        }
+    }
+}
+```
+
+注意：发布用的 PAT 需勾选 `write:packages`；首次发布后构件会出现在仓库的 Packages 页面。
 
 Fabric 版推荐通过 `includeBuild` 引入源码工程以便调试：
 
