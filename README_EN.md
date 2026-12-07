@@ -139,6 +139,20 @@ repositories {
 
 Note: the publishing PAT needs `write:packages`; after the first publish the artifacts show up on the repository's Packages page.
 
+**Public static repository (no token)**: the repo ships `.github/workflows/publish-public-maven.yml`; pushing a `v*` tag (or running the workflow manually) builds all four platforms and publishes the artifacts to a static Maven repository on the `gh-pages` branch (set `Settings → Pages` source to the `gh-pages` branch root first, or use the raw URL in the meantime). Consumer side:
+
+```gradle
+repositories {
+    // Pages enabled
+    maven { url = uri('https://19136644525lxy.github.io/HtmlCraft-API/') }
+    // or, until Pages is enabled, the raw URL (no auth either)
+    // maven { url = uri('https://raw.githubusercontent.com/19136644525lxy/HtmlCraft-API/gh-pages/') }
+}
+```
+
+You can also produce the same layout locally: point `HCP_PUBLIC_REPO` at one directory and run `publishAllPublicationsToPublicRepoRepository` inside each of the four modules.
+
+
 For Fabric, `includeBuild` is recommended to bring in the source project for debugging:
 
 ```gradle

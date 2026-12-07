@@ -1,0 +1,68 @@
+name: Publish public Maven repository
+
+# 触发后把四个平台的构件发布到一个静态 Maven 仓库目录，再整体推到 gh-pages 分支。
+# 消费方无需任何 token：
+#   - 已开启 Pages：https://19136644525lxy.github.io/HtmlCraft-API/
+#   - 未开启 Pages：https://raw.githubusercontent.com/19136644525lxy/HtmlCraft-API/gh-pages/
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-public-maven
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      HCP_PUBLIC_REPO: ${{ github.workspace }}/dist-repo
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Publish Forge 1.20.1
+        run: ./gradlew publishAllPublicationsToPublicRepoRepository --console=plain --no-daemon
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Publish Fabric 1.20.1
+        run: ./gradlew -p fabric publishAllPublicationsToPublicRepoRepository --console=plain --no-daemon
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Publish Fabric 26.1.2
+        run: ./gradlew -p fabric/26.1.2 publishAllPublicationsToPublicRepoRepository --console=plain --no-daemon
+
+      - name: Publish Fabric 26.2
+        run: ./gradlew -p fabric/26.2 publishAllPublicationsToPublicRepoRepository --console=plain --no-daemon
+
+      - name: Show published layout
+        run: |
+          find dist-repo -type f | sort
+          test -n "$(find dist-repo -name '*.jar' -print -quit)"
+
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist-repo
+          publish_branch: gh-pages
+          commit_message: 'maven: publish ${{ github.ref_name }}'

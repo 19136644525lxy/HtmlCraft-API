@@ -74,6 +74,15 @@ publishing {
 
 	repositories {
 		mavenLocal()
+// Optional: publish into a public static repository (GitHub Pages / any folder) so
+		// consumers can resolve the artifacts without any token.
+		def publicRepoDir = providers.environmentVariable('HCP_PUBLIC_REPO')
+		if (publicRepoDir.present) {
+			maven {
+				name = 'publicRepo'
+				url = uri(publicRepoDir.get())
+			}
+		}
 		// GitHub Packages：凭据用本项目专属键 hcp.gpr.user / hcp.gpr.key
 		// （与全局 gpr.* 分开，避免和本机其他模组互相覆盖），
 		// 也可用环境变量 GITHUB_ACTOR/GITHUB_TOKEN（CI 的 GITHUB_TOKEN 即可）

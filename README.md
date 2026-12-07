@@ -142,6 +142,20 @@ repositories {
 
 注意：发布用的 PAT 需勾选 `write:packages`；首次发布后构件会出现在仓库的 Packages 页面。
 
+**公开静态仓库（免 token）**：仓库内置 `.github/workflows/publish-public-maven.yml`，推送 `v*` 标签或手动触发 Actions 后，会构建四个平台并把构件发布到 `gh-pages` 分支的静态 Maven 仓库（需要先在 `Settings → Pages` 把来源设为 `gh-pages` 分支根目录，否则可先用 raw 地址）。消费端：
+
+```gradle
+repositories {
+    // Pages 已开启
+    maven { url = uri('https://19136644525lxy.github.io/HtmlCraft-API/') }
+    // 或者未开启 Pages 时直接用 raw（同样无需认证）
+    // maven { url = uri('https://raw.githubusercontent.com/19136644525lxy/HtmlCraft-API/gh-pages/') }
+}
+```
+
+也可在本机生成同款静态仓库：把 `HCP_PUBLIC_REPO` 指向同一目录，在四个模块目录各执行一次 `publishAllPublicationsToPublicRepoRepository`。
+
+
 Fabric 版推荐通过 `includeBuild` 引入源码工程以便调试：
 
 ```gradle
